@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://bmi5mbjsg561t"]
+
+[ext_resource type="PackedScene" uid="uid://bnhoscovr44cn" path="res://assets/environment/kit_steps.glb" id="1_7qabf"]
+
+[node name="kit_steps" unique_id=1428794085 instance=ExtResource("1_7qabf")]
+
+[node name="StaticBody3D" parent="KitSteps" parent_id_path=PackedInt32Array(2013881073) index="0" unique_id=1617539456]
+collision_layer = 2

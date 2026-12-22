@@ -3,12 +3,13 @@
 [ext_resource type="PackedScene" uid="uid://c4w7l7ygq0e2o" path="res://assets/environment/floor_tile.glb" id="1_o6mel"]
 [ext_resource type="PackedScene" uid="uid://dm7xj3lfeqx2l" path="res://assets/environment/kit_platform.glb" id="2_e7anx"]
 [ext_resource type="PackedScene" uid="uid://bs38hpb6kv3m3" path="res://assets/environment/kit_ramp.glb" id="3_ur00s"]
-[ext_resource type="PackedScene" uid="uid://bnhoscovr44cn" path="res://assets/environment/kit_steps.glb" id="4_wndkh"]
 [ext_resource type="PackedScene" uid="uid://uxlu8dpb0ob4" path="res://assets/environment/wall_panel.glb" id="5_ly3hx"]
 [ext_resource type="PackedScene" uid="uid://b1lfjgm1hmgld" path="res://player/player.tscn" id="6_e7anx"]
 [ext_resource type="PackedScene" uid="uid://dj2pkjvgxqdyy" path="res://assets/environment/pillar.glb" id="7_ly3hx"]
 [ext_resource type="PackedScene" uid="uid://r2xrui7cdn8g" path="res://assets/environment/crate.glb" id="8_4n8tn"]
+[ext_resource type="PackedScene" uid="uid://bmi5mbjsg561t" path="res://assets/environment/kit_steps.tscn" id="9_ly3hx"]
 [ext_resource type="PackedScene" uid="uid://xwtys4mea0tj" path="res://assets/environment/barrel.glb" id="9_wkb0e"]
+[ext_resource type="PackedScene" uid="uid://dx5xqnuxffk5i" path="res://player/camera_rig.tscn" id="10_4n8tn"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_w7r7j"]
 
@@ -143,9 +144,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1)
 [node name="kit_ramp" parent="." unique_id=242165587 instance=ExtResource("3_ur00s")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -2)
 
-[node name="kit_steps" parent="." unique_id=1732514995 instance=ExtResource("4_wndkh")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 2, 0, 1)
-
 [node name="Walls" type="Node3D" parent="." unique_id=248648700]
 
 [node name="wall_panel" parent="Walls" unique_id=1585148169 instance=ExtResource("5_ly3hx")]
@@ -224,11 +222,7 @@ transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -6, 
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 0, 3)
 
 [node name="PlayerInput" parent="Player" index="2" unique_id=1530671632 node_paths=PackedStringArray("camera")]
-camera = NodePath("../../Camera3D")
-
-[node name="Camera3D" type="Camera3D" parent="." unique_id=1187336971]
-transform = Transform3D(1, 0, 0, 0, 0.81915206, 0.57357645, 0, -0.57357645, 0.81915206, 0, 8, 10)
-current = true
+camera = NodePath("../../CameraRig/SpringArm3D/Camera3D")
 
 [node name="pillar" parent="." unique_id=1656479986 instance=ExtResource("7_ly3hx")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 0, -4)
@@ -241,5 +235,12 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 0, 4)
 
 [node name="barrel" parent="." unique_id=1655285432 instance=ExtResource("9_wkb0e")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, -2)
+
+[node name="kit_steps" parent="." unique_id=1428794085 instance=ExtResource("9_ly3hx")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 2, 0, 1)
+
+[node name="CameraRig" parent="." unique_id=364024814 node_paths=PackedStringArray("target") instance=ExtResource("10_4n8tn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 1.5, 3)
+target = NodePath("../Player")
 
 [editable path="Player"]

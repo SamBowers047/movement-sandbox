@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://dx5xqnuxffk5i"]
+
+[ext_resource type="Script" uid="uid://7v6xf00kd0eu" path="res://player/camera_rig.gd" id="1_8g7cw"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_wnob3"]
+radius = 0.2
+
+[node name="CameraRig" type="Node3D" unique_id=364024814]
+script = ExtResource("1_8g7cw")
+
+[node name="SpringArm3D" type="SpringArm3D" parent="." unique_id=129513674]
+unique_name_in_owner = true
+shape = SubResource("SphereShape3D_wnob3")
+spring_length = 4.0
+margin = 0.2
+
+[node name="Camera3D" type="Camera3D" parent="SpringArm3D" unique_id=409297451]
+unique_name_in_owner = true
+current = true
