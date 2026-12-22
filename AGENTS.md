@@ -38,3 +38,13 @@ Godot 4.8 learning project, GDScript only. The owner is a beginner, so keep code
 
 \- res://addons/ holds plugins. Don't edit anything there.
 
+
+
+\## Checks
+
+Run both before finishing and fix every error:
+
+\- gdformat player levels
+
+\- gdlint player levels
+
