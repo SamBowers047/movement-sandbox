@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://bvul4hoefduuo" path="res://player/player.gd" id="1_rkbax"]
 [ext_resource type="Script" uid="uid://bd7ey3kqv46t3" path="res://player/player_input.gd" id="2_g1dw6"]
+[ext_resource type="Resource" path="res://player/player_settings.tres" id="2_yw30f"]
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_7dsuq"]
 
@@ -10,6 +11,7 @@
 [node name="Player" type="CharacterBody3D" unique_id=213307410]
 floor_snap_length = 0.3
 script = ExtResource("1_rkbax")
+settings = ExtResource("2_yw30f")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=499171520]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)

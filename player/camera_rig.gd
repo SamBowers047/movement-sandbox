@@ -2,14 +2,7 @@ class_name CameraRig
 extends Node3D
 
 @export var target: Node3D
-@export var mouse_sensitivity: float = 0.12
-@export var stick_turn_speed: float = 120.0
-@export var pitch_min_degrees: float = -60.0
-@export var pitch_max_degrees: float = 30.0
-@export var follow_height: float = 1.5
-@export var follow_smoothing: float = 10.0
-@export var arm_length: float = 4.0
-@export var arm_margin: float = 0.2
+@export var settings: CameraSettings
 
 var _pitch: float = 0.0
 
@@ -17,11 +10,11 @@ var _pitch: float = 0.0
 
 
 func _ready() -> void:
-	_spring_arm.spring_length = arm_length
-	_spring_arm.margin = arm_margin
+	_spring_arm.spring_length = settings.arm_length
+	_spring_arm.margin = settings.arm_margin
 	var arm_shape: SphereShape3D = SphereShape3D.new()
 	# A sphere the size of the margin keeps the near plane from grazing walls.
-	arm_shape.radius = arm_margin
+	arm_shape.radius = settings.arm_margin
 	_spring_arm.shape = arm_shape
 	_exclude_target_collision()
 	_snap_to_target()
@@ -45,8 +38,8 @@ func _unhandled_input(event: InputEvent) -> void:
 	if Input.mouse_mode != Input.MOUSE_MODE_CAPTURED:
 		return
 
-	var yaw_delta: float = deg_to_rad(-mouse_motion.relative.x * mouse_sensitivity)
-	var pitch_delta: float = deg_to_rad(-mouse_motion.relative.y * mouse_sensitivity)
+	var yaw_delta: float = deg_to_rad(-mouse_motion.relative.x * settings.mouse_sensitivity)
+	var pitch_delta: float = deg_to_rad(-mouse_motion.relative.y * settings.mouse_sensitivity)
 	_apply_look(yaw_delta, pitch_delta)
 
 
@@ -59,9 +52,9 @@ func _follow_target(delta: float) -> void:
 	if target == null:
 		return
 
-	var follow_goal: Vector3 = target.global_position + Vector3(0.0, follow_height, 0.0)
+	var follow_goal: Vector3 = target.global_position + Vector3(0.0, settings.follow_height, 0.0)
 	# The exp-based weight keeps the smoothing the same at any physics tick rate.
-	var weight: float = 1.0 - exp(-follow_smoothing * delta)
+	var weight: float = 1.0 - exp(-settings.follow_smoothing * delta)
 	global_position = global_position.lerp(follow_goal, weight)
 
 
@@ -70,14 +63,14 @@ func _apply_stick_look(delta: float) -> void:
 	if look_stick.is_zero_approx():
 		return
 
-	var turn_step: float = deg_to_rad(stick_turn_speed * delta)
+	var turn_step: float = deg_to_rad(settings.stick_turn_speed * delta)
 	_apply_look(-look_stick.x * turn_step, -look_stick.y * turn_step)
 
 
 func _apply_look(yaw_delta: float, pitch_delta: float) -> void:
 	rotate_y(yaw_delta)
 	_pitch = clampf(
-		_pitch + pitch_delta, deg_to_rad(pitch_min_degrees), deg_to_rad(pitch_max_degrees)
+		_pitch + pitch_delta, deg_to_rad(settings.pitch_min), deg_to_rad(settings.pitch_max)
 	)
 	_spring_arm.rotation.x = _pitch
 
@@ -93,5 +86,5 @@ func _exclude_target_collision() -> void:
 func _snap_to_target() -> void:
 	if target == null:
 		return
-	global_position = target.global_position + Vector3(0.0, follow_height, 0.0)
+	global_position = target.global_position + Vector3(0.0, settings.follow_height, 0.0)
 	reset_physics_interpolation()

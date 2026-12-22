@@ -1,12 +1,14 @@
 [gd_scene format=3 uid="uid://dx5xqnuxffk5i"]
 
 [ext_resource type="Script" uid="uid://7v6xf00kd0eu" path="res://player/camera_rig.gd" id="1_8g7cw"]
+[ext_resource type="Resource" path="res://player/camera_settings.tres" id="2_wnob3"]
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_wnob3"]
 radius = 0.2
 
 [node name="CameraRig" type="Node3D" unique_id=364024814]
 script = ExtResource("1_8g7cw")
+settings = ExtResource("2_wnob3")
 
 [node name="SpringArm3D" type="SpringArm3D" parent="." unique_id=129513674]
 unique_name_in_owner = true

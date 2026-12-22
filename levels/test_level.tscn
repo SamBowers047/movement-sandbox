@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://phgwkqt3qd1q"]
 
 [ext_resource type="PackedScene" uid="uid://c4w7l7ygq0e2o" path="res://assets/environment/floor_tile.glb" id="1_o6mel"]
+[ext_resource type="Script" uid="uid://uv653m6lbmpy" path="res://levels/test_level.gd" id="1_wkb0e"]
 [ext_resource type="PackedScene" uid="uid://dm7xj3lfeqx2l" path="res://assets/environment/kit_platform.glb" id="2_e7anx"]
 [ext_resource type="PackedScene" uid="uid://bs38hpb6kv3m3" path="res://assets/environment/kit_ramp.glb" id="3_ur00s"]
 [ext_resource type="PackedScene" uid="uid://uxlu8dpb0ob4" path="res://assets/environment/wall_panel.glb" id="5_ly3hx"]
@@ -20,7 +21,9 @@ sky_material = SubResource("ProceduralSkyMaterial_w7r7j")
 background_mode = 2
 sky = SubResource("Sky_x25rp")
 
-[node name="TestLevel" type="Node3D" unique_id=2001594148]
+[node name="TestLevel" type="Node3D" unique_id=2001594148 node_paths=PackedStringArray("player")]
+script = ExtResource("1_wkb0e")
+player = NodePath("Player")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=17197098]
 transform = Transform3D(1, 0, 0, 0, 0.64278764, 0.76604444, 0, -0.76604444, 0.64278764, 0, 0, 0)

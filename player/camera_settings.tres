@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="CameraSettings" format=3]
+
+[ext_resource type="Script" uid="uid://fkgju8llcayx" path="res://player/camera_settings.gd" id="1_camera_settings"]
+
+[resource]
+script = ExtResource("1_camera_settings")
+mouse_sensitivity = 0.12
+stick_turn_speed = 180.0
+pitch_min = -60.0
+pitch_max = 30.0
+follow_height = 1.5
+follow_smoothing = 12.0
+arm_length = 4.0
+arm_margin = 0.2

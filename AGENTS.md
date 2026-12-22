@@ -44,7 +44,9 @@ Godot 4.8 learning project, GDScript only. The owner is a beginner, so keep code
 
 Run both before finishing and fix every error:
 
-\- gdformat player levels
+\- gdformat player levels test
 
-\- gdlint player levels
+\- gdlint player levels test
+
+\- Run the GUT tests in res://test and have them all pass.
 
