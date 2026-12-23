@@ -16,6 +16,7 @@ func test_player_settings_values_match_defaults() -> void:
 	assert_eq(_settings.jump_velocity, 4.5)
 	assert_eq(_settings.step_height, 0.3)
 	assert_eq(_settings.step_probe_distance, 0.5)
+	assert_eq(_settings.turn_speed, 12.0)
 
 
 func test_sprint_speed_is_faster_than_walk_speed() -> void:
@@ -32,3 +33,4 @@ func test_player_speeds_accelerations_and_lengths_are_positive() -> void:
 	assert_gt(_settings.jump_velocity, 0.0)
 	assert_gt(_settings.step_height, 0.0)
 	assert_gt(_settings.step_probe_distance, 0.0)
+	assert_gt(_settings.turn_speed, 0.0)

@@ -3,8 +3,7 @@
 [ext_resource type="Script" uid="uid://bvul4hoefduuo" path="res://player/player.gd" id="1_rkbax"]
 [ext_resource type="Script" uid="uid://bd7ey3kqv46t3" path="res://player/player_input.gd" id="2_g1dw6"]
 [ext_resource type="Resource" path="res://player/player_settings.tres" id="2_yw30f"]
-
-[sub_resource type="CapsuleMesh" id="CapsuleMesh_7dsuq"]
+[ext_resource type="PackedScene" uid="uid://b2xe66phmjf75" path="res://assets/characters/player-placeholder.glb" id="3_phld"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_eivpd"]
 
@@ -13,13 +12,14 @@ floor_snap_length = 0.3
 script = ExtResource("1_rkbax")
 settings = ExtResource("2_yw30f")
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=499171520]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
-mesh = SubResource("CapsuleMesh_7dsuq")
-
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1942793114]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 shape = SubResource("CapsuleShape3D_eivpd")
+
+[node name="Visuals" type="Node3D" parent="."]
+unique_name_in_owner = true
+
+[node name="PlayerPlaceholder" parent="Visuals" instance=ExtResource("3_phld")]
 
 [node name="PlayerInput" type="Node" parent="." unique_id=1530671632]
 unique_name_in_owner = true

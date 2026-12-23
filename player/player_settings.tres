@@ -11,3 +11,4 @@ deceleration = 27.0
 jump_velocity = 4.5
 step_height = 0.3
 step_probe_distance = 0.5
+turn_speed = 12.0

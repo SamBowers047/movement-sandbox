@@ -8,3 +8,5 @@ extends Resource
 @export var jump_velocity: float = 4.5
 @export var step_height: float = 0.3
 @export var step_probe_distance: float = 0.5
+# Exponential smoothing rate for facing.
+@export var turn_speed: float = 12.0

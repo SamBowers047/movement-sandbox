@@ -11,6 +11,7 @@ var _step_collision: KinematicCollision3D
 var _was_on_floor: bool = true
 
 @onready var _player_input: PlayerInput = %PlayerInput
+@onready var _visuals: Node3D = %Visuals
 
 
 func _ready() -> void:
@@ -35,6 +36,7 @@ func _physics_process(delta: float) -> void:
 	var fall_speed: float = maxf(-velocity.y, 0.0)
 
 	_apply_horizontal_velocity(delta, grounded and not jumped)
+	_face_move_direction(delta)
 
 	if grounded and not jumped:
 		_try_step_up(delta)
@@ -70,6 +72,17 @@ func _apply_horizontal_velocity(delta: float, grounded: bool) -> void:
 
 	velocity.x = horizontal.x
 	velocity.z = horizontal.z
+
+
+func _face_move_direction(delta: float) -> void:
+	# Idle keeps the last heading so releasing input does not snap the model.
+	if _player_input.move_direction.is_zero_approx():
+		return
+
+	var target_yaw: float = atan2(_player_input.move_direction.x, _player_input.move_direction.z)
+	# Same exp weight as camera follow, so turn rate stays stable across tick rates.
+	var weight: float = 1.0 - exp(-settings.turn_speed * delta)
+	_visuals.rotation.y = lerp_angle(_visuals.rotation.y, target_yaw, weight)
 
 
 func _try_step_up(delta: float) -> void:
